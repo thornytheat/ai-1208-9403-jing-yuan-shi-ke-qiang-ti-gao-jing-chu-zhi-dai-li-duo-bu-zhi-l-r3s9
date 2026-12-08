@@ -1,0 +1,31 @@
+{
+  "service_name": "etch-chamber-fsm",
+  "protocol_version": "1.0",
+  "feeder": {
+    "max_buffer_bytes": 65536,
+    "global_buffer_bytes": 524288,
+    "high_watermark_ratio": 0.75,
+    "low_watermark_ratio": 0.4
+  },
+  "scanner": {
+    "max_token_bytes": 4096,
+    "max_params_per_step": 32
+  },
+  "default_policy": {
+    "policy_version": 1,
+    "max_rf_watts": 1200.0,
+    "max_gas_sccm": 450.0,
+    "min_pressure_mtorr": 5.0,
+    "max_pressure_mtorr": 250.0,
+    "max_nesting_depth": 3,
+    "allow_telemetry_early_emit": true,
+    "require_maintenance_token": true,
+    "hazardous_gases": ["Cl2", "BCl3", "SF6", "HBr"],
+    "allowed_roles": ["observer", "operator", "process_eng", "maintenance_lead"],
+    "frozen_ops": []
+  },
+  "http": {
+    "host": "0.0.0.0",
+    "port": 8000
+  }
+}

@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etch-chamber-fsm"
+version = "1.0.0"
+description = "Streaming wafer dry-etch chamber alarm remediation FSM with privilege interlocks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+etch-chamber-fsm = "etch_chamber_fsm.cli:main"

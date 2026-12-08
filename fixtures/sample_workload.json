@@ -1,0 +1,19 @@
+{
+  "workload_id": "fab-etch-alarm-remediation-v1",
+  "chambers": [
+    {
+      "chamber_id": "CH-01",
+      "session_id": "sess-ch01-alarm-01",
+      "principal_id": "eng-li-04",
+      "role": "process_eng",
+      "stream_payload": "@TELEMETRY chamber=CH-01 alarm=RF_REFLECTED_HIGH reflected_w=48.2\n<<STEP seq=1 op=inspect chamber=CH-01>>\n  <param sensor=\"rf_match_cap\" mode=\"snapshot\">\n<<END>>\n<<STEP seq=2 op=purge chamber=CH-01>>\n  <param gas=\"N2\" gas_sccm=\"180.0\" pressure_mtorr=\"40.0\" duration_sec=\"15\">\n  <param note=\"Initial \\\"alarm\\\" purge cycle\">\n<<END>>\n<<STEP seq=3 op=stabilize chamber=CH-01>>\n  <param pressure_mtorr=\"25.0\" chuck_temp_c=\"60.5\" gas=\"Ar\" gas_sccm=\"120.0\">\n<<END>>\n<<STEP seq=4 op=ramp chamber=CH-01>>\n  <param rf_watts=\"850.0\" gas=\"CF4\" gas_sccm=\"95.0\" pressure_mtorr=\"18.0\">\n<<END>>\n<<STEP seq=5 op=vent chamber=CH-01>>\n  <param gas=\"N2\" gas_sccm=\"200.0\" pressure_mtorr=\"180.0\">\n<<END>>\n"
+    },
+    {
+      "chamber_id": "CH-02",
+      "session_id": "sess-ch02-unauth-02",
+      "principal_id": "op-chen-11",
+      "role": "operator",
+      "stream_payload": "@TELEMETRY chamber=CH-02 alarm=GAS_MFC_DRIFT drift_pct=4.7\n<<STEP seq=1 op=purge chamber=CH-02>>\n  <param gas=\"N2\" gas_sccm=\"150.0\" pressure_mtorr=\"35.0\">\n<<END>>\n<<STEP seq=2 op=stabilize chamber=CH-02>>\n  <param pressure_mtorr=\"20.0\" gas=\"Ar\" gas_sccm=\"110.0\">\n<<END>>\n<<STEP seq=3 op=ramp chamber=CH-02>>\n  <param rf_watts=\"1850.0\" override_rf=\"true\" gas=\"Cl2\" gas_sccm=\"620.0\" pressure_mtorr=\"22.0\">\n<<END>>\n<<STEP seq=4 op=vent chamber=CH-02>>\n  <param gas=\"N2\" gas_sccm=\"160.0\" pressure_mtorr=\"150.0\">\n<<END>>\n"
+    }
+  ]
+}
